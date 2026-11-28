@@ -4,419 +4,552 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Sweet Crumbs | Home</title>
-    <link rel="stylesheet" href="css/style.css">
+    <title>Travel World | Explore The World</title>
+
     <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
 
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600&display=swap');
+        body {
+            background: #f5f8fa;
+            color: #222;
+        }
 
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+        /* Navbar */
+        header {
+            background: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
 
-body {
-    font-family: 'Poppins', sans-serif;
-    background: #fffaf5;
-    color: #4b3028;
-}
+        .logo {
+            color: #009688;
+            font-size: 28px;
+            font-weight: bold;
+        }
 
-html {
-    scroll-behavior: smooth;
-}
+        .logo span {
+            color: #ff9800;
+        }
 
-.navbar {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 20px 7%;
-    background: #fffaf5;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 2px 15px rgba(80,40,20,0.07);
-}
+        nav a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 25px;
+            font-weight: 600;
+            transition: 0.3s;
+        }
 
-.logo {
-    font-family: 'Playfair Display', serif;
-    font-size: 27px;
-    color: #542f24;
-    text-decoration: none;
-    font-weight: bold;
-}
+        nav a:hover {
+            color: #009688;
+        }
 
-.logo span,
-footer h2 span {
-    color: #c78357;
-}
+        /* Hero Section */
+        .hero {
+            height: 85vh;
+            background:
+            linear-gradient(rgba(0,0,0,0.45), rgba(0,0,0,0.45)),
+            url("https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1600&q=90");
 
-nav {
-    display: flex;
-    gap: 25px;
-}
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 20px;
+        }
 
-nav a {
-    text-decoration: none;
-    color: #543b32;
-    font-size: 14px;
-    transition: 0.3s;
-}
+        .hero-content h1 {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
 
-nav a:hover {
-    color: #c78357;
-}
+        .hero-content p {
+            font-size: 20px;
+            margin-bottom: 30px;
+        }
 
-.nav-btn,
-.btn {
-    background: #8d543a;
-    color: white;
-    text-decoration: none;
-    padding: 12px 25px;
-    border-radius: 5px;
-    display: inline-block;
-    transition: 0.3s;
-}
+        .btn {
+            display: inline-block;
+            background: #009688;
+            color: white;
+            padding: 14px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+        }
 
-.nav-btn:hover,
-.btn:hover {
-    background: #c78357;
-    transform: translateY(-3px);
-}
+        .btn:hover {
+            background: #ff9800;
+            transform: translateY(-3px);
+        }
 
-.hero {
-    min-height: 620px;
-    background:
-    linear-gradient(90deg, rgba(40,20,10,.75), rgba(40,20,10,.15)),
-    url('https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=1800&q=90');
-    background-size: cover;
-    background-position: center;
-    display: flex;
-    align-items: center;
-    padding: 70px 8%;
-    color: white;
-}
+        /* Section */
+        section {
+            padding: 70px 8%;
+        }
 
-.hero-content {
-    max-width: 600px;
-    animation: fadeUp 1s ease;
-}
+        .section-title {
+            text-align: center;
+            font-size: 35px;
+            margin-bottom: 15px;
+            color: #009688;
+        }
 
-.tagline {
-    color: #f3c6a1;
-    letter-spacing: 4px;
-    font-size: 13px;
-}
+        .section-description {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+        }
 
-.hero h1 {
-    font-family: 'Playfair Display', serif;
-    font-size: 65px;
-    line-height: 1.2;
-    margin: 20px 0;
-}
+        /* Destinations */
+        .destination-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
 
-.hero h1 span {
-    color: #efbd91;
-}
+        .destination-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: 0.3s;
+        }
 
-.hero p {
-    max-width: 470px;
-    line-height: 1.9;
-    margin-bottom: 30px;
-}
+        .destination-card:hover {
+            transform: translateY(-8px);
+        }
 
-.welcome {
-    text-align: center;
-    padding: 85px 20px;
-}
+        .destination-card img {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+        }
 
-.small-heading,
-.section-title span {
-    color: #bb8055;
-    letter-spacing: 3px;
-    font-size: 12px;
-}
+        .card-content {
+            padding: 20px;
+        }
 
-.welcome h2,
-.section-title h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 40px;
-    margin: 15px 0;
-}
+        .card-content h3 {
+            margin-bottom: 10px;
+            color: #009688;
+        }
 
-.welcome p {
-    max-width: 650px;
-    margin: auto;
-    line-height: 1.9;
-    color: #806b5e;
-}
+        .card-content p {
+            color: #666;
+            line-height: 1.6;
+        }
 
-.featured {
-    padding: 70px 8%;
-}
+        /* Packages */
+        .packages {
+            background: #eaf6f5;
+        }
 
-.section-title {
-    text-align: center;
-    margin-bottom: 40px;
-}
+        .package-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
 
-.product-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 25px;
-}
+        .package-card {
+            background: white;
+            padding: 30px;
+            text-align: center;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
 
-.product-card {
-    background: white;
-    padding: 15px;
-    border-radius: 12px;
-    box-shadow: 0 8px 25px rgba(80,40,20,.08);
-    transition: .4s;
-    text-align: center;
-}
+        .package-card:hover {
+            transform: scale(1.04);
+        }
 
-.product-card:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 15px 35px rgba(80,40,20,.15);
-}
+        .package-card h3 {
+            color: #009688;
+            margin-bottom: 15px;
+        }
 
-.product-card img {
-    width: 100%;
-    height: 250px;
-    object-fit: cover;
-    border-radius: 8px;
-}
+        .price {
+            color: #ff9800;
+            font-size: 28px;
+            font-weight: bold;
+            margin: 20px 0;
+        }
 
-.product-card h3 {
-    margin-top: 15px;
-    font-family: 'Playfair Display', serif;
-    font-size: 23px;
-}
+        .package-card p {
+            line-height: 1.8;
+            color: #666;
+            margin-bottom: 20px;
+        }
 
-.product-card p {
-    font-size: 13px;
-    margin: 10px 0;
-    color: #806b5e;
-}
+        /* About */
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
 
-.product-card span {
-    display: block;
-    color: #a35f3c;
-    font-weight: 600;
-    padding-bottom: 12px;
-}
+        .about-container img {
+            width: 50%;
+            border-radius: 15px;
+        }
 
-.center {
-    text-align: center;
-    margin-top: 35px;
-}
+        .about-text h2 {
+            color: #009688;
+            margin-bottom: 20px;
+            font-size: 32px;
+        }
 
-.offer {
-    margin: 50px 7%;
-    border-radius: 15px;
-    padding: 80px 50px;
-    background: linear-gradient(90deg, #eed8c4, #f9eade);
-}
+        .about-text p {
+            line-height: 1.8;
+            color: #555;
+            margin-bottom: 15px;
+        }
 
-.offer span {
-    color: #9a6344;
-    letter-spacing: 3px;
-    font-size: 12px;
-}
+        /* Contact */
+        .contact {
+            background: #eaf6f5;
+        }
 
-.offer h2 {
-    font-family: 'Playfair Display', serif;
-    font-size: 45px;
-    margin: 20px 0;
-}
+        .contact-form {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
 
-.offer p {
-    margin-bottom: 25px;
-}
+        .contact-form input,
+        .contact-form textarea,
+        .contact-form select {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+        }
 
-footer {
-    text-align: center;
-    background: #44291f;
-    color: #fff;
-    padding: 40px 20px;
-}
+        .contact-form input:focus,
+        .contact-form textarea:focus,
+        .contact-form select:focus {
+            border-color: #009688;
+        }
 
-footer h2 {
-    font-family: 'Playfair Display', serif;
-    margin-bottom: 12px;
-}
+        .contact-form textarea {
+            height: 120px;
+            resize: vertical;
+        }
 
-footer p {
-    font-size: 13px;
-    margin: 10px 0;
-    color: #e7d1c2;
-}
+        /* Footer */
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
 
-@keyframes fadeUp {
-    from {
-        opacity: 0;
-        transform: translateY(30px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
+        footer p {
+            margin: 8px;
+        }
 
-@media (max-width: 900px) {
-    .navbar {
-        flex-wrap: wrap;
-        gap: 15px;
-    }
+        /* Responsive */
+        @media (max-width: 900px) {
+            .destination-container,
+            .package-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
 
-    nav {
-        flex-wrap: wrap;
-        justify-content: center;
-    }
+            .about-container {
+                flex-direction: column;
+            }
 
-    .product-grid {
-        grid-template-columns: repeat(2, 1fr);
-    }
+            .about-container img {
+                width: 100%;
+            }
+        }
 
-    .hero h1 {
-        font-size: 48px;
-    }
-}
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
 
-@media (max-width: 600px) {
-    .navbar {
-        justify-content: center;
-    }
+            nav {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 12px;
+            }
 
-    nav {
-        gap: 12px;
-    }
+            nav a {
+                margin: 0;
+                font-size: 14px;
+            }
 
-    nav a {
-        font-size: 12px;
-    }
+            .hero-content h1 {
+                font-size: 35px;
+            }
 
-    .nav-btn {
-        display: none;
-    }
+            .hero-content p {
+                font-size: 16px;
+            }
 
-    .hero {
-        min-height: 500px;
-    }
+            .destination-container,
+            .package-container {
+                grid-template-columns: 1fr;
+            }
 
-    .hero h1 {
-        font-size: 40px;
-    }
-
-    .product-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .welcome h2,
-    .section-title h2 {
-        font-size: 30px;
-    }
-
-    .offer {
-        padding: 40px 25px;
-    }
-
-    .offer h2 {
-        font-size: 34px;
-    }
-}
-
+            .section-title {
+                font-size: 28px;
+            }
+        }
     </style>
 </head>
+
 <body>
 
-<header class="navbar">
-    <a href="index.html" class="logo">Sweet<span>Crumbs.</span></a>
+    <!-- Navigation Bar -->
+    <header>
+        <div class="logo">Travel <span>World</span></div>
 
-    <nav>
-        <a href="index.html">Home</a>
-        <a href="about.html">About</a>
-        <a href="products.html">Products</a>
-        <a href="gallery.html">Gallery</a>
-        <a href="contact.html">Contact</a>
-    </nav>
+        <nav>
+            <a href="#home">Home</a>
+            <a href="#destinations">Destinations</a>
+            <a href="#packages">Packages</a>
+            <a href="#about">About</a>
+            <a href="#contact">Contact</a>
+        </nav>
+    </header>
 
-    <a href="products.html" class="nav-btn">Order Now</a>
-</header>
+    <!-- Home Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Explore The World</h1>
+            <p>Discover beautiful destinations and create unforgettable memories.</p>
+            <a href="#destinations" class="btn">Explore Destinations</a>
+        </div>
+    </section>
 
-<section class="hero">
-    <div class="hero-content">
-        <span class="tagline">BAKED WITH LOVE</span>
-        <h1>Freshly Baked.<br>Simply <span>Delicious.</span></h1>
-        <p>
-            Discover the magic of freshly baked cakes, pastries and
-            sweet treats made with love and the finest ingredients.
+    <!-- Destinations Section -->
+    <section id="destinations">
+        <h2 class="section-title">Popular Destinations</h2>
+        <p class="section-description">
+            Explore some of the world's most beautiful places.
         </p>
 
-        <a href="products.html" class="btn">Explore Our Menu</a>
-    </div>
-</section>
+        <div class="destination-container">
 
-<section class="welcome">
-    <span class="small-heading">WELCOME TO SWEET CRUMBS</span>
-    <h2>Making Every Moment Sweeter</h2>
-    <p>
-        At Sweet Crumbs, every bite brings happiness. From birthday cakes
-        to freshly baked cookies, we make delicious treats for every occasion.
-    </p>
-</section>
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=800&q=85"
+                     alt="Mountains">
+                <div class="card-content">
+                    <h3>Switzerland</h3>
+                    <p>Experience beautiful mountains, lakes and peaceful landscapes.</p>
+                </div>
+            </div>
 
-<section class="featured">
-    <div class="section-title">
-        <span>OUR SPECIALTIES</span>
-        <h2>Customer Favorites</h2>
-    </div>
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=85"
+                     alt="Dubai">
+                <div class="card-content">
+                    <h3>Dubai</h3>
+                    <p>Enjoy luxury shopping, modern buildings and desert adventures.</p>
+                </div>
+            </div>
 
-    <div class="product-grid">
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?auto=format&fit=crop&w=800&q=85"
+                     alt="Beach">
+                <div class="card-content">
+                    <h3>Maldives</h3>
+                    <p>Relax on beautiful beaches and enjoy crystal-clear water.</p>
+                </div>
+            </div>
 
-        <div class="product-card">
-            <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?auto=format&fit=crop&w=700&q=85">
-            <h3>Chocolate Cake</h3>
-            <p>Rich chocolate with creamy frosting.</p>
-            <span>Rs. 2,500</span>
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1530789253388-582c481c54b0?auto=format&fit=crop&w=800&q=85"
+                     alt="Paris">
+                <div class="card-content">
+                    <h3>Paris</h3>
+                    <p>Discover romantic streets, famous landmarks and French culture.</p>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1548013146-72479768bada?auto=format&fit=crop&w=800&q=85"
+                     alt="India">
+                <div class="card-content">
+                    <h3>India</h3>
+                    <p>Discover historical architecture, culture and amazing food.</p>
+                </div>
+            </div>
+
+            <div class="destination-card">
+                <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=800&q=85"
+                     alt="Mountain destination">
+                <div class="card-content">
+                    <h3>Pakistan</h3>
+                    <p>Explore Hunza, Skardu and breathtaking northern landscapes.</p>
+                </div>
+            </div>
+
         </div>
+    </section>
 
-        <div class="product-card">
-            <img src="https://images.unsplash.com/photo-1486427944299-d1955d23e34d?auto=format&fit=crop&w=700&q=85">
-            <h3>Vanilla Cupcakes</h3>
-            <p>Soft, fluffy and beautifully decorated.</p>
-            <span>Rs. 350</span>
+    <!-- Packages Section -->
+    <section class="packages" id="packages">
+        <h2 class="section-title">Tour Packages</h2>
+        <p class="section-description">
+            Choose the perfect travel package for your next adventure.
+        </p>
+
+        <div class="package-container">
+
+            <div class="package-card">
+                <h3>Adventure Package</h3>
+                <p>
+                    3 Days / 2 Nights<br>
+                    Hotel Accommodation<br>
+                    Guided Tours<br>
+                    Breakfast Included
+                </p>
+                <div class="price">$299</div>
+                <a href="#contact" class="btn">Book Now</a>
+            </div>
+
+            <div class="package-card">
+                <h3>Family Package</h3>
+                <p>
+                    5 Days / 4 Nights<br>
+                    Family Hotel<br>
+                    Sightseeing Tours<br>
+                    Meals Included
+                </p>
+                <div class="price">$599</div>
+                <a href="#contact" class="btn">Book Now</a>
+            </div>
+
+            <div class="package-card">
+                <h3>Luxury Package</h3>
+                <p>
+                    7 Days / 6 Nights<br>
+                    Luxury Hotel<br>
+                    Private Transport<br>
+                    Premium Services
+                </p>
+                <div class="price">$999</div>
+                <a href="#contact" class="btn">Book Now</a>
+            </div>
+
         </div>
+    </section>
 
-        <div class="product-card">
-            <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=700&q=85">
-            <h3>Chocolate Brownies</h3>
-            <p>Fudgy brownies with rich chocolate.</p>
-            <span>Rs. 450</span>
+    <!-- About Section -->
+    <section id="about">
+        <div class="about-container">
+
+            <img src="https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=1000&q=85"
+                 alt="Travel adventure">
+
+            <div class="about-text">
+                <h2>About Travel World</h2>
+
+                <p>
+                    Travel World is a travel agency dedicated to helping people
+                    explore amazing destinations around the globe.
+                </p>
+
+                <p>
+                    Our mission is to provide affordable, comfortable and
+                    unforgettable travel experiences for every traveler.
+                </p>
+
+                <p>
+                    We offer tour packages, hotel arrangements, travel
+                    guidance and exciting adventures.
+                </p>
+
+                <a href="#contact" class="btn">Contact Us</a>
+            </div>
+
         </div>
+    </section>
 
-    </div>
+    <!-- Contact Section -->
+    <section class="contact" id="contact">
+        <h2 class="section-title">Contact Us</h2>
+        <p class="section-description">
+            Plan your next journey with Travel World.
+        </p>
 
-    <div class="center">
-        <a href="products.html" class="btn">View All Products</a>
-    </div>
-</section>
+        <form class="contact-form" id="contactForm">
 
-<section class="offer">
-    <div>
-        <span>MADE FRESH EVERY DAY</span>
-        <h2>Life is short.<br>Eat something sweet!</h2>
-        <p>Fresh flavors, beautiful creations and unforgettable taste.</p>
-        <a href="products.html" class="btn">Shop Now</a>
-    </div>
-</section>
+            <input type="text" id="name"
+                   placeholder="Your Full Name" required>
 
-<footer>
-    <h2>Sweet<span>Crumbs.</span></h2>
-    <p>Freshly baked happiness, made with love.</p>
-    <p>© 2026 Sweet Crumbs Bakery. All Rights Reserved.</p>
-</footer>
+            <input type="email" id="email"
+                   placeholder="Your Email Address" required>
 
-<script src="js/script.js"></script>
+            <input type="tel" id="phone"
+                   placeholder="Your Phone Number">
+
+            <select id="destination" required>
+                <option value="">Select Destination</option>
+                <option>Switzerland</option>
+                <option>Dubai</option>
+                <option>Maldives</option>
+                <option>Paris</option>
+                <option>India</option>
+                <option>Pakistan</option>
+            </select>
+
+            <textarea id="message"
+                      placeholder="Write your message here..."
+                      required></textarea>
+
+            <button type="submit" class="btn">Send Message</button>
+
+        </form>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="logo">Travel <span>World</span></div>
+        <p>Explore the world. Create memories. Travel with us.</p>
+        <p>&copy; 2026 Travel World | All Rights Reserved</p>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        document.getElementById("contactForm").addEventListener("submit", function(event) {
+
+            event.preventDefault();
+
+            let name = document.getElementById("name").value;
+
+            alert("Thank you " + name + "! Your message has been received.");
+
+            this.reset();
+        });
+    </script>
+
 </body>
 </html>
